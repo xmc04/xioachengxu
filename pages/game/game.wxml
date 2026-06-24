@@ -1,0 +1,77 @@
+<view class="container">
+  <view class="game-header">
+    <view class="stats">
+      <view class="stat-item">
+        <text class="stat-label">步数</text>
+        <text class="stat-value steps">{{steps}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">时间</text>
+        <text class="stat-value time">{{formattedTime}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">最佳</text>
+        <text class="stat-value best">{{bestSteps > 0 ? bestSteps + '步' : '--'}}</text>
+      </view>
+    </view>
+    <button class="pause-btn" bindtap="togglePause">
+      <text>{{isPaused ? '▶ 继续' : '⏸ 暂停'}}</text>
+    </button>
+  </view>
+
+  <view class="cards-container" id="cards-container">
+    <view 
+      wx:for="{{cards}}" 
+      wx:key="id" 
+      wx:for-item="card"
+      class="card-wrapper"
+      bindtap="flipCard"
+      data-index="{{index}}"
+      style="pointer-events: {{isPaused || gameOver || isChecking || card.isMatched ? 'none' : 'auto'}};"
+    >
+      <view class="card {{card.isFlipped || card.isMatched ? 'flipped' : ''}}">
+        <view class="card-front">
+          <text class="card-icon">❓</text>
+        </view>
+        <view class="card-back">
+          <text class="card-emoji">{{card.emoji}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="pause-overlay" wx:if="{{isPaused}}" bindtap="togglePause">
+    <view class="pause-content">
+      <text class="pause-title">⏸ 游戏暂停</text>
+      <button class="resume-btn" bindtap="togglePause">
+        <text>▶ 继续游戏</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="game-over-overlay" wx:if="{{gameOver}}">
+    <view class="game-over-content">
+      <text class="game-over-title">🎉 恭喜胜利！</text>
+      <text class="player-name" wx:if="{{userInfo}}">{{userInfo.nickName}}</text>
+      <view class="result-stats">
+        <view class="result-item">
+          <text class="result-label">总步数</text>
+          <text class="result-value">{{steps}} 步</text>
+        </view>
+        <view class="result-item">
+          <text class="result-label">用时</text>
+          <text class="result-value">{{formattedTime}}</text>
+        </view>
+      </view>
+      <view class="new-record" wx:if="{{isNewRecord}}">
+        <text class="new-record-text">🏆 新纪录！</text>
+      </view>
+      <button class="restart-btn" bindtap="restartGame">
+        <text>🔄 再来一局</text>
+      </button>
+      <button class="share-btn" open-type="share">
+        <text>📤 分享成绩</text>
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,254 @@
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30rpx;
+  box-sizing: border-box;
+  padding-bottom: 120rpx;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 30rpx;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 24rpx;
+  padding: 24rpx 32rpx;
+}
+
+.avatar-wrapper {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-text {
+  font-size: 50rpx;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.nickname {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.user-id {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.login-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.login-btn {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 50rpx;
+  padding: 24rpx 60rpx;
+}
+
+.login-btn text {
+  font-size: 30rpx;
+  color: #fff;
+}
+
+.stats-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 20rpx;
+  padding: 28rpx 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-value {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 80rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.screenshot-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 30rpx;
+  aspect-ratio: 4/4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screenshot-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}
+
+.no-screenshot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.no-screenshot-text {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.no-screenshot-hint {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.record-item {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.record-steps {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.record-date {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.record-badge {
+  background: rgba(255, 107, 107, 0.3);
+  border-radius: 20rpx;
+  padding: 8rpx 16rpx;
+}
+
+.record-badge text {
+  font-size: 22rpx;
+  color: #FF6B6B;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+  padding: 60rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.play-btn {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  border: none;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+}
+
+.play-btn text {
+  font-size: 26rpx;
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.action-btn {
+  border-radius: 50rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+}
+
+.action-btn.share {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.action-btn.share text {
+  color: #fff;
+}
+
+.action-btn.danger {
+  background: rgba(239, 68, 68, 0.2);
+  border: 2rpx solid rgba(239, 68, 68, 0.5);
+}
+
+.action-btn.danger text {
+  color: #EF4444;
+}

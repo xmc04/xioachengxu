@@ -1,0 +1,84 @@
+<view class="container">
+  <view class="user-section" wx:if="{{userInfo}}">
+    <view class="avatar-wrapper">
+      <text class="avatar-text">👤</text>
+    </view>
+    <view class="user-info">
+      <text class="nickname">{{userInfo.nickName}}</text>
+    </view>
+  </view>
+  
+  <view class="login-section" wx:else>
+    <button class="login-btn" bindtap="login">
+      <text>👤 点击登录</text>
+    </button>
+  </view>
+
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-value">{{bestSteps > 0 ? bestSteps : '--'}}</text>
+      <text class="stat-label">最佳步数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{gameCount}}</text>
+      <text class="stat-label">游戏次数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{avgSteps > 0 ? avgSteps : '--'}}</text>
+      <text class="stat-label">平均步数</text>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text>📸 最近一次截图</text>
+  </view>
+  
+  <view class="screenshot-card">
+    <image 
+      class="screenshot-image" 
+      wx:if="{{latestScreenshot}}" 
+      src="{{latestScreenshot}}" 
+      mode="aspectFit"
+      bindtap="previewImage"
+    ></image>
+    <view class="no-screenshot" wx:else>
+      <text class="no-screenshot-text">暂无截图</text>
+      <text class="no-screenshot-hint">完成一局游戏后将自动保存截图</text>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text>📊 游戏记录</text>
+  </view>
+  
+  <view class="records-list" wx:if="{{gameRecords.length > 0}}">
+    <view class="record-item" wx:for="{{gameRecords}}" wx:key="_id">
+      <view class="record-info">
+        <text class="record-steps">步数: {{item.score}}</text>
+        <text class="record-time">用时: {{formatTime(item.time)}}</text>
+        <text class="record-date">{{formatDate(item.createTime)}}</text>
+      </view>
+      <view class="record-badge" wx:if="{{item.isNewRecord}}">
+        <text>🏆 新纪录</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:else>
+    <text class="empty-text">暂无游戏记录</text>
+    <button class="play-btn" bindtap="goToGame">
+      <text>🎮 开始游戏</text>
+    </button>
+  </view>
+
+  <view class="actions">
+    <button class="action-btn share" open-type="share">
+      <text>📤 分享给好友</text>
+    </button>
+    <button class="action-btn danger" bindtap="clearCache">
+      <text>🗑️ 清除本地缓存</text>
+    </button>
+  </view>
+</view>

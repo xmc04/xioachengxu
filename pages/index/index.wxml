@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="user-section" wx:if="{{userInfo}}">
+    <view class="avatar-wrapper">
+      <text class="avatar-text">👤</text>
+    </view>
+    <view class="user-info">
+      <text class="welcome-text">欢迎，{{userInfo.nickName}}</text>
+      <text class="user-id">ID: {{openid}}</text>
+    </view>
+  </view>
+  
+  <view class="login-section" wx:else>
+    <button class="login-btn" bindtap="login">
+      <text>👤 点击登录</text>
+    </button>
+  </view>
+
+  <view class="header">
+    <text class="title">🎴 卡牌翻翻乐</text>
+    <text class="subtitle">记忆配对游戏</text>
+  </view>
+
+  <view class="best-score-card">
+    <text class="trophy-icon">🏆</text>
+    <view class="score-info">
+      <text class="score-label">历史最佳</text>
+      <text class="score-value">{{bestSteps > 0 ? bestSteps + ' 步' : '暂无记录'}}</text>
+    </view>
+  </view>
+
+  <view class="game-info">
+    <view class="info-item">
+      <text class="info-icon">📋</text>
+      <text class="info-text">4×4 卡牌网格</text>
+    </view>
+    <view class="info-item">
+      <text class="info-icon">🎯</text>
+      <text class="info-text">找出所有配对</text>
+    </view>
+    <view class="info-item">
+      <text class="info-icon">⚡</text>
+      <text class="info-text">步数越少越厉害</text>
+    </view>
+  </view>
+
+  <button class="start-btn" bindtap="startGame">
+    <text class="btn-icon">🎮</text>
+    <text class="btn-text">开始游戏</text>
+  </button>
+</view>
